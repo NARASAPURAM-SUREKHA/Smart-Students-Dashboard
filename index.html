@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+<h2>🎓 Student</h2>
+<button onclick="showSection('dashboard')">Dashboard</button>
+<button onclick="showSection('notes')">Notes</button>
+<button onclick="showSection('tasks')">Tasks</button>
+<button onclick="showSection('attendance')">Attendance</button>
+<button onclick="showSection('timetable')">Timetable</button>
+<button onclick="showSection('study')">Study Timer</button>
+<button onclick="exportData()">⬇ Export Data</button>
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section active">
+<h1>Dashboard</h1>
+
+<div class="cards bigCards">
+<div class="card big" onclick="showSection('notes')">
+<h2>📝 Notes</h2>
+<h1 id="noteCount"></h1>
+<p>Click to manage notes</p>
+</div>
+
+<div class="card big" onclick="showSection('tasks')">
+<h2>✅ Tasks</h2>
+<h1 id="taskCount"></h1>
+<p>Click to manage tasks</p>
+</div>
+
+<div class="card big" onclick="showSection('attendance')">
+<h2>📊 Subjects</h2>
+<h1 id="subjectCount"></h1>
+<p>View attendance</p>
+</div>
+</div>
+
+<h2>📌 Recent Notes</h2>
+<div id="recentNotes"></div>
+
+<h2>⏳ Pending Tasks</h2>
+<div id="pendingTasks"></div>
+</section>
+
+<!-- NOTES -->
+<section id="notes" class="section">
+<h1>Notes</h1>
+<input id="noteTitle" placeholder="Unique Title">
+<textarea id="noteText"></textarea>
+<select id="notePriority">
+<option>High</option><option>Medium</option><option>Low</option>
+</select>
+<button onclick="addNote()">Add Note</button>
+<div id="notesList"></div>
+</section>
+
+<!-- TASKS -->
+<section id="tasks" class="section">
+<h1>Tasks</h1>
+<input id="taskInput" placeholder="Unique Task">
+<select id="taskPriority">
+<option>High</option><option>Medium</option><option>Low</option>
+</select>
+<button onclick="addTask()">Add Task</button>
+<div id="taskList"></div>
+</section>
+
+<!-- ATTENDANCE -->
+<section id="attendance" class="section">
+<h1>Attendance</h1>
+<input id="subName" placeholder="Subject">
+<input id="attended" type="number" placeholder="Attended">
+<input id="total" type="number" placeholder="Total">
+<button onclick="addAttendance()">Add</button>
+<div id="attendanceList"></div>
+<h3 id="overall"></h3>
+</section>
+
+<!-- TIMETABLE -->
+<section id="timetable" class="section">
+<h1>Timetable</h1>
+<input id="date" type="date">
+<input id="time" type="time">
+<input id="subjectTT" placeholder="Subject">
+<button onclick="addTT()">Add</button>
+<div id="ttList"></div>
+</section>
+
+<!-- STUDY TIMER -->
+<section id="study" class="section">
+<h1>Study Timer</h1>
+<h2 id="timer">00:00</h2>
+<button onclick="startTimer()">Start</button>
+<button onclick="pauseTimer()">Pause</button>
+<button onclick="resetTimer()">Reset</button>
+</section>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

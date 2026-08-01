@@ -1,0 +1,30 @@
+body{margin:0;font-family:Segoe UI;display:flex;background:#f4f6fb}
+.dark{background:#121212;color:white}
+
+.sidebar{width:220px;background:#4a86c5;padding:20px;color:white;display:flex;flex-direction:column;gap:10px}
+.sidebar button{padding:10px;border:none;border-radius:8px;cursor:pointer}
+
+.main{flex:1;padding:30px}
+.cards{display:flex;gap:20px}
+
+.card{background:white;padding:15px;border-radius:12px;margin-top:10px;box-shadow:0 0 10px rgba(0,0,0,0.1)}
+.completed{opacity:.5;text-decoration:line-through}
+
+.section{display:none}
+.active{display:block}
+
+input,textarea,select{display:block;margin:10px 0;padding:10px;width:300px}
+
+.dark .card{background:#2b2b2b}
+
+/* BIG DASHBOARD CARDS */
+.bigCards{gap:30px;margin-bottom:40px}
+.big{
+width:260px;height:160px;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+cursor:pointer;transition:.3s;
+}
+.big:hover{transform:scale(1.05)}
+
+#recentNotes .card,#pendingTasks .card{width:400px}
